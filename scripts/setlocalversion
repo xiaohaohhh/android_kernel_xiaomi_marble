@@ -1,17 +1,6 @@
 #!/bin/sh
-# Xh-kernel Repair: 强制使用 git describe 获取版本
-# 解决 "未检测到标签" 的问题
-
-# 进入脚本所在目录的上一级 (即源码根目录)，确保 git 命令能运行
+# Xh-kernel V35 Fix: 强制输出完整后缀
 cd $(dirname $0)/..
-
-# 如果不是 git 仓库，直接退出
-if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
-    exit 0
-fi
-
-# 获取描述 (例如: XH-marble-v1.2)
-# --tags: 优先使用标签
-# --dirty: 如果有未提交的修改，显示 -dirty
-# --always: 如果没有标签，回退到 commit hash
-git describe --tags --dirty --always
+if ! git rev-parse --verify HEAD >/dev/null 2>&1; then exit 0; fi
+GIT_VAL=$(git describe --tags --dirty --always)
+echo "-android12-$GIT_VAL"
